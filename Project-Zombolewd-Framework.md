@@ -80,7 +80,7 @@ Next, navigate to **media/AnimSets/player/actions** in within the same mod. Clon
 
 Make up a name that will be used as the identifier in-game for this animation. The game and ZomboLewd will reference this name in order to fetch the animation. Make sure to make it unique; if another animation mod uses the same name, it **may potentially overwrite your animation**.
 
-Example:
+**Example:**
 ```xml
 <m_Name>MyAnimation</m_Name>
 ```
@@ -89,7 +89,7 @@ Example:
 
 This should be the same name as the animation you saved at the beginning of Part 3, located in **media/anims_X/Bob**. Do not include file extensions.
 
-Example:
+**Example:**
 > Saved an animation to media/anims_X/Bob/Bob_Animation_File.fbx
 ```xml
 <m_AnimName>Bob_Animation_File</m_AnimName>
@@ -99,7 +99,7 @@ Example:
 
 Use the same name as Line 3 here.
 
-Example:
+**Example:**
 ```xml
 <m_StringValue>MyAnimation</m_StringValue>
 ```
@@ -109,7 +109,7 @@ Save the file.
 ## Modding: Adding Animations (Part 4 - Animation Configuration)
 Navigate to **media/lua/shared/ZomboLewd/AnimationConfigs** in within the same mod. Clone the file named **__AnimationConfigTemplate.lua** and name it the same as Line 3 from your XML file in Part 3.
 
-Example:
+**Example:**
 > MyAnimation.lua
 
 Open up the Lua file and read the instructions contained within. We have included **Blowjob.lua** and **StrokeCock.lua** as references you can use to help edit your custom Lua animation config. It should look like this:
