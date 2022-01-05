@@ -39,4 +39,4 @@ Here are the official instructions from Jaivosdents:
 9. Then on the bottom, move the frame scale begin animating the model
 
 ## Modding: Adding Animations (FBX format)
-**Coming Soon**
+**Coming Soon**. Our modders are still currently looking for ways to make FBX work well which will supersede the DirectX method in the future. Stay tuned!
