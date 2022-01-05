@@ -54,7 +54,7 @@ If you already have a template .FBX file that already works as a replacer for an
 ## Modding: Adding Animations (Part 3 - XML Editing)
 Once you have finished exporting a **.X** or **.fbx** file, navigate to your _Mods_Template_For_ZomboLewd you downloaded from Part 1, then click into **media/anims_X/Bob**.
 
-Save your new animation into this folder.
+Save your new animation into this folder. Feel free to remove the animations already in the directory, they were there to give you an example of how they should be placed.
 
 ![](https://i.imgur.com/cpUUJoG.png)
 
