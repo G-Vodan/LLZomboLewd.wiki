@@ -10,7 +10,7 @@
 * [Modding: Adding Animations (Part 6 - Troubleshoot)](https://github.com/G-Vodan/LLZomboLewd/wiki/Project-Zombolewd-Framework#modding-adding-animations-part-6---troubleshooting)
 * [Modding: Animation Events](https://github.com/G-Vodan/LLZomboLewd/wiki/Project-Zombolewd-Framework#modding-animation-events-part-1)
 * [Modding: Programming APIs (Part 1 - Playing Animations)](https://github.com/G-Vodan/LLZomboLewd/wiki/Project-Zombolewd-Framework#modding-zombolewds-programming-apis)
-* [Modding: Programming APIs (Part 2 - Animation Callbacks)]()
+* [Modding: Programming APIs (Part 2 - Animation Callbacks)](https://github.com/G-Vodan/LLZomboLewd/wiki/Project-Zombolewd-Framework#modding-zombolewds-programming-apis---callbacks)
 
 ## Quick Start
 ZomboLewd is an **animation framework** that is made to aid mods on animations, sounds, assets, models, and other things related to sexual-related acts in Project Zomboid. Its functionalities are intentionally limited to incentivize community involvement as we join together to create a lewder experience in Project Zomboid.
