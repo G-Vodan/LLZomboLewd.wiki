@@ -9,7 +9,7 @@
 * [Modding: Adding Animations (Part 5 - Testing)](https://github.com/G-Vodan/LLZomboLewd/wiki/Project-Zombolewd-Framework#modding-adding-animations-part-5---testing)
 * [Modding: Adding Animations (Part 6 - Troubleshoot)](https://github.com/G-Vodan/LLZomboLewd/wiki/Project-Zombolewd-Framework#modding-adding-animations-part-6---troubleshooting)
 * [Modding: Animation Events](https://github.com/G-Vodan/LLZomboLewd/wiki/Project-Zombolewd-Framework#modding-animation-events-part-1)
-* [Modding: ZomboLewd Programming APIs]()
+* [Modding: Programming APIs]()
 
 ## Quick Start
 ZomboLewd is an **animation framework** that is made to aid mods on animations, sounds, assets, models, and other things related to sexual-related acts in Project Zomboid. Its functionalities are intentionally limited to incentivize community involvement as we join together to create a lewder experience in Project Zomboid.
@@ -216,3 +216,75 @@ Save it with the new name, and restart Project Zomboid.
 
 ## Modding: Animation Events (Part 1)
 **Coming Soon**.
+
+## Modding: ZomboLewd's Programming APIs
+For those experienced in Lua, you can tap into the potential of ZomboLewd by allowing it to play animations based on your mod's specifications and usage. We **highly** recommend reading through all of ZomboLewd's coding (as it is open source!) to understand how it works. We included many comments on each part of the code within the framework. However, if you just want to simply play animations, here is the needed functionality to do so.
+
+| Notice |
+| :--- |
+| These APIs can change without notice as ZomboLewd receives updates. Please look at the relevant threads, Discord, and other related media to determine when and how these APIs were changed. |
+
+**Playing a Masturbation / Single Animation on one actor**
+```lua
+--- In a client script
+
+local ZomboLewd = require("ZomboLewd/ZomboLewd") --- Initialize the framework
+
+local AnimationHandler = ZomboLewd.AnimationHandler --- The animation system we need to play the animations
+local Animations = ZomboLewd.Animations --- All preloaded animations in memory
+local AnimationUtils = ZomboLewd.AnimationUtils --- Additional functions that optionally can be needed
+
+Events.OnCreatePlayer.Add(function(player)
+     local character = getSpecificPlayer(player) --- Get our newly spawned player
+     local isFemale = character:isFemale() --- Check if they are a female
+  
+     local masturbationList = Animations[ZomboLewdActType.Masturbation] --- Get the masturbation list (or a list of your choosing)
+     local animationList = AnimationUtils:getZLAnimations(masturbationList, isFemale) --- Filter out the animation list to only include female masturbation
+     
+     --- Choose a random masturbation animation in the given list!
+     local index = ZombRand(1, #animationList)
+     local chosenAnimation = animationList[index]
+     
+     AnimationHandler.PlaySolo(nil, character, chosenAnimation)
+end)
+```
+
+**Playing a Intercourse / Duo Animation on two actors**
+```lua
+--- In a client script
+
+local ZomboLewd = require("ZomboLewd/ZomboLewd") --- Initialize the framework
+
+local AnimationHandler = ZomboLewd.AnimationHandler --- The animation system we need to play the animations
+local Animations = ZomboLewd.Animations --- All preloaded animations in memory
+local AnimationUtils = ZomboLewd.AnimationUtils --- Additional functions that optionally can be needed
+
+Events.OnCreatePlayer.Add(function(player)
+     local character = getSpecificPlayer(player) --- Get our newly spawned player
+     local isFemale = character:isFemale() --- Check if they are a female
+
+     --- Let's get 1 random NPC / Player / Whatever in the game for the sex lottery LOL
+     local chosenTarget = nil
+     local targets = getCell():getObjectList()
+
+     for i = targets:size(), 1, -1 do
+          local thisTarget = targets:get(i - 1)
+          --- Check if this is the relevant NPC / Player
+          if instanceof(thisTarget, "IsoPlayer") and thisTarget ~= character then
+               chosenTarget = target
+          end
+     end
+
+     --- Get the intercourse list and filter out the animations according to our preferences
+     local isConsensual = true --- Only get consensual animations, omit to get both consensual and non-consensual
+
+     local intercourseList = Animations[ZomboLewdActType.Intercourse]
+     local animationList = AnimationUtils:getZLAnimations(intercourseList, isFemale, isConsensual)
+
+     --- Choose random animation as a test
+     local index = ZombRand(1, #animationList)
+     local chosenAnimation = animationList[index]
+
+     AnimationHandler.PlayDuo(nil, character, chosenTarget, chosenAnimation)
+end)
+```
