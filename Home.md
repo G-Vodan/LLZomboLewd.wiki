@@ -1,6 +1,9 @@
 ## Table of Contents
-* Installation Instructions
-* Quick Start
+* [Install Instructions](https://github.com/G-Vodan/LLZomboLewd/wiki#installation-instructions)
+* [Quick Start](https://github.com/G-Vodan/LLZomboLewd/wiki#quick-start)
 
-## Installation Instructions
-eee
+## Install Instructions
+
+
+## Quick Start
+
