@@ -1,1 +1,12 @@
+## Table of Contents
+* [Quick Start](https://github.com/G-Vodan/LLZomboLewd/wiki/Project-Zombolewd-Framework#quick-start)
+
 ## Quick Start
+ZomboLewd is an **animation framework** that is made to aid mods on animations, sounds, assets, models, and other things related to sexual-related acts in Project Zomboid. Its functionalities are intentionally limited to incentivize community involvement as we join together to create a lewder experience in Project Zomboid.
+
+While in-game, you can masturbate by **Right-clicking** to show the context menu.
+
+![](https://i.imgur.com/Lu03EpU.png)
+
+If you have NPC mods installed or in the future whenever PZ updates with official NPC support, you can **right-click** on them to activate a scene immediately.
+![](https://i.imgur.com/sIVrCq6.png)
