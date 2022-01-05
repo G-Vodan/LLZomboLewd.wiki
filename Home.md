@@ -1,3 +1,3 @@
-# Table of Contents
+## Table of Contents
 * Mod Installation
 * Quick Start
