@@ -7,7 +7,7 @@
 * [Modding: Adding Animations (Part 3 - XML Editing)](https://github.com/G-Vodan/LLZomboLewd/wiki/Project-Zombolewd-Framework#modding-adding-animations-part-3---xml-editing)
 * [Modding: Adding Animations (Part 4 - Animation Config)](https://github.com/G-Vodan/LLZomboLewd/wiki/Project-Zombolewd-Framework#modding-adding-animations-part-4---animation-configuration)
 * [Modding: Adding Animations (Part 5 - Testing)](https://github.com/G-Vodan/LLZomboLewd/wiki/Project-Zombolewd-Framework#modding-adding-animations-part-5---testing)
-* [Modding: Adding Animations (Part 6 - Troubleshoot)]()
+* [Modding: Adding Animations (Part 6 - Troubleshoot)](https://github.com/G-Vodan/LLZomboLewd/wiki/Project-Zombolewd-Framework#modding-adding-animations-part-6---troubleshooting)
 * [Modding: Animation Events (Part 1)]()
 
 ## Quick Start
