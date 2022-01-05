@@ -47,6 +47,8 @@ Here are the official instructions from Jaivosdents:
 ## Modding: Adding Animations (FBX format)
 **Coming Soon**. Our modders are still currently looking for ways to make FBX work well which will supersede the DirectX method in the future. Stay tuned!
 
+If you already have a template .FBX file that already works as a replacer for animations for Project Zomboid, this should also work just as well in the meantime.
+
 ## Modding: Adding Animations (Part 3 - XML Editing)
 Once you have finished exporting a **.X** or **.fbx** file, navigate to your _Mods_Template_For_ZomboLewd you downloaded from Part 1, then click into **media/anims_X/Bob**.
 
