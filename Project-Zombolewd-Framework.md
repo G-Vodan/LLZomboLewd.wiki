@@ -9,7 +9,8 @@
 * [Modding: Adding Animations (Part 5 - Testing)](https://github.com/G-Vodan/LLZomboLewd/wiki/Project-Zombolewd-Framework#modding-adding-animations-part-5---testing)
 * [Modding: Adding Animations (Part 6 - Troubleshoot)](https://github.com/G-Vodan/LLZomboLewd/wiki/Project-Zombolewd-Framework#modding-adding-animations-part-6---troubleshooting)
 * [Modding: Animation Events](https://github.com/G-Vodan/LLZomboLewd/wiki/Project-Zombolewd-Framework#modding-animation-events-part-1)
-* [Modding: Programming APIs](https://github.com/G-Vodan/LLZomboLewd/wiki/Project-Zombolewd-Framework#modding-zombolewds-programming-apis)
+* [Modding: Programming APIs (Part 1 - Playing Animations)](https://github.com/G-Vodan/LLZomboLewd/wiki/Project-Zombolewd-Framework#modding-zombolewds-programming-apis)
+* [Modding: Programming APIs (Part 2 - Animation Callbacks)]()
 
 ## Quick Start
 ZomboLewd is an **animation framework** that is made to aid mods on animations, sounds, assets, models, and other things related to sexual-related acts in Project Zomboid. Its functionalities are intentionally limited to incentivize community involvement as we join together to create a lewder experience in Project Zomboid.
@@ -293,3 +294,70 @@ Events.OnCreatePlayer.Add(function(player)
      AnimationHandler.PlayDuo(nil, character, chosenTarget, chosenAnimation)
 end)
 ```
+
+## Modding: ZomboLewd's Programming APIs - Callbacks
+There are certain times you want your mod to be doing something before an animation starts, when the animation starts, during an animation, and when it finally stops. ZomboLewd made it easy to include this functionality.
+
+Take this code for example:
+```lua
+AnimationHandler.PlaySolo(nil, character, chosenAnimation)
+```
+
+We can add additional callbacks by including a callback function table as the last argument.
+
+```lua
+AnimationHandler.PlaySolo(nil, character, chosenAnimation, {
+     WaitToStart = function()
+          --- What happens while the animation is waiting to start?
+          --- This happens when the actors are currently doing something else or is walking towards the animation destination
+          print("Waiting for animation to start...")
+     end,
+     Start = function()
+          --- What happens when the animation starts?
+          print("Animation has started!")
+     end,
+     Stop = function()
+          --- What happens when the animation is cancelled?
+          --- Usually happens when one of the actors in the animation cancels it by running, interacting, or shoving
+          print("This animation got cancelled!")
+     end,
+     Perform = function()
+          --- What happens once the animation successfully finishes?
+          --- If the animation plays to full only.
+          print("Animation has successfully finished!")
+     end
+)}
+```
+
+These callbacks also work for other AnimationHandler.Play functions. In this example, we add it in as the last argument in PlayDuo.
+
+```lua
+local isConsensual = true
+local isZombiesAllowed = true
+
+AnimationHandler.PlayDuo(nil, character, target, chosenAnimation, isConsensual, isZombiesAllowed, {
+     WaitToStart = function()
+          --- What happens while the animation is waiting to start?
+          --- This happens when the actors are currently doing something else or is walking towards the animation destination
+          print("Waiting for animation to start...")
+     end,
+     Start = function()
+          --- What happens when the animation starts?
+          print("Animation has started!")
+     end,
+     Stop = function()
+          --- What happens when the animation is cancelled?
+          --- Usually happens when one of the actors in the animation cancels it by running, interacting, or shoving
+          print("This animation got cancelled!")
+     end,
+     Perform = function()
+          --- What happens once the animation successfully finishes?
+          --- If the animation plays to full only.
+          print("Animation has successfully finished!")
+     end
+)}
+```
+
+| Notice |
+| :--- |
+| Callbacks are activated for **each** actor on the scene, separately. For example, if we use PlayDuo and include a callback table, WaitToStart, Start, Stop, and Perform will be called twice (as each actor is considered their own entity). |
