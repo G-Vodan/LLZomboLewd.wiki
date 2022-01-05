@@ -9,4 +9,5 @@ While in-game, you can masturbate by **Right-clicking** to show the context menu
 ![](https://i.imgur.com/Lu03EpU.png)
 
 If you have NPC mods installed or in the future whenever PZ updates with official NPC support, you can **right-click** on them to activate a scene immediately.
+
 ![](https://i.imgur.com/sIVrCq6.png)
