@@ -22,3 +22,4 @@ These mods are not required to make ZomboLewd work, but they may help your exper
 * [Mod Options](https://steamcommunity.com/workshop/filedetails/?id=2169435993) - Allows configuration of ZomboLewd and its mods in options
 
 ## Quick Start
+* [ZomboLewd Framework](https://github.com/G-Vodan/LLZomboLewd/wiki/Project-Zombolewd-Framework#quick-start)
