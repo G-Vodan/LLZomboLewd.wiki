@@ -1,5 +1,7 @@
 **This is an adult themed Project Zomboid mod built for version 41 and up.**
 
+![](https://i.imgur.com/nFlMRZb.png)
+
 ## Table of Contents
 * [Mod Install Instructions](https://github.com/G-Vodan/LLZomboLewd/wiki#installation-instructions)
 * [Optional Mods](https://github.com/G-Vodan/LLZomboLewd/wiki#optional-mods)
