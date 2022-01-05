@@ -1,5 +1,6 @@
 ## Table of Contents
 * [Quick Start](https://github.com/G-Vodan/LLZomboLewd/wiki/Project-Zombolewd-Framework#quick-start)
+* [Modding: Prerequisites](https://github.com/G-Vodan/LLZomboLewd/wiki/Project-Zombolewd-Framework#modding-prerequisites)
 * [Modding: Adding Animations](https://github.com/G-Vodan/LLZomboLewd/wiki/Project-Zombolewd-Framework#modding-adding-animations)
 
 ## Quick Start
@@ -10,6 +11,9 @@ While in-game, you can masturbate by **Right-clicking** to show the context menu
 ![](https://i.imgur.com/Lu03EpU.png)
 
 If you have NPC mods installed or in the future whenever PZ updates with official NPC support, you can **right-click** them to activate a scene immediately.
+
+## Modding: Prerequisites
+If you want to start modding for ZomboLewd, you will need a few basic programs to start.
 
 ![](https://i.imgur.com/sIVrCq6.png)
 
