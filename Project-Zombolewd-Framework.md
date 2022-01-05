@@ -332,10 +332,10 @@ AnimationHandler.PlaySolo(nil, character, chosenAnimation, {
 These callbacks also work for other AnimationHandler.Play functions. In this example, we add it in as the last argument in PlayDuo.
 
 ```lua
-local isConsensual = true
-local isZombiesAllowed = true
+local disableCancel = false --- Can the actors cancel out of the animation? Only a shove will be able to cancel this.
+local disableWalking = true --- Disable the walking to the other actor to play animation. Teleport them instead.
 
-AnimationHandler.PlayDuo(nil, character, target, chosenAnimation, isConsensual, isZombiesAllowed, {
+AnimationHandler.PlayDuo(nil, character, target, chosenAnimation, disableCancel, disableWalking, {
      WaitToStart = function()
           --- What happens while the animation is waiting to start?
           --- This happens when the actors are currently doing something else or is walking towards the animation destination
