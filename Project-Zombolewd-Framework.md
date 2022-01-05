@@ -5,7 +5,8 @@
 * [Modding: Adding Animations (Part 2 - DirectX format)](https://github.com/G-Vodan/LLZomboLewd/wiki/Project-Zombolewd-Framework#modding-adding-animations-directx-format)
 * [Modding: Adding Animations (Part 2 - FBX format)](https://github.com/G-Vodan/LLZomboLewd/wiki/Project-Zombolewd-Framework#modding-adding-animations-fbx-format)
 * [Modding: Adding Animations (Part 3 - XML Editing)](https://github.com/G-Vodan/LLZomboLewd/wiki/Project-Zombolewd-Framework#modding-adding-animations-part-3---xml-editing)
-* [Modding: Adding Animations (Part 4 - Animation Config)]()
+* [Modding: Adding Animations (Part 4 - Animation Config)](https://github.com/G-Vodan/LLZomboLewd/wiki/Project-Zombolewd-Framework#modding-adding-animations-part-4---animation-configuration)
+* [Modding: Adding Animations (Part 5 - Testing)]()
 
 ## Quick Start
 ZomboLewd is an **animation framework** that is made to aid mods on animations, sounds, assets, models, and other things related to sexual-related acts in Project Zomboid. Its functionalities are intentionally limited to incentivize community involvement as we join together to create a lewder experience in Project Zomboid.
@@ -75,7 +76,7 @@ Next, navigate to **media/AnimSets/player/actions** in within the same mod. Clon
 
 > Line 3: <m_Name>YOUR_ANIMATION(SHOULD BE SAME AS lua/shared/ZomboLewd/AnimationConfigs/YOUR_ANIMATION.lua)</m_Name>
 
-Make up a name that will be used as the identifier in-game for this animation. The game and ZomboLewd will reference this name in order to fetch the animation.
+Make up a name that will be used as the identifier in-game for this animation. The game and ZomboLewd will reference this name in order to fetch the animation. Make sure to make it unique; if another animation mod uses the same name, it **may potentially overwrite your animation**.
 
 Example:
 ```xml
@@ -104,3 +105,92 @@ Example:
 Save the file.
 
 ## Modding: Adding Animations (Part 4 - Animation Configuration)
+Navigate to **media/lua/shared/ZomboLewd/AnimationConfigs** in within the same mod. Clone the file named **__AnimationConfigTemplate.lua** and name it the same as Line 3 from your XML file in Part 3.
+
+Example:
+> MyAnimation.lua
+
+Open up the Lua file and read the instructions contained within. We have included **Blowjob.lua** and **StrokeCock.lua** as references you can use to help edit your custom Lua animation config. It should look like this:
+
+```lua
+require "ZomboLewd/ZomboLewdAnimationList" --- Always include this at the top
+
+--[[
+	SEX_ACT_NAME is a unique identifier for the framework to use when choosing this animation. It serves no
+	purpose other than to index it. Make sure this value is unique. if another animation sex mod uses the same SEX_ACT_NAME,
+	it may potentially overwrite your own animation. A good way to make it unique is to include your creator name and the sex act name.
+	It will also help organize and separate your own animations from the others.
+
+	Example:
+			ZomboLewdAnimationList["QueuedResonance_Doggy_Style"] = {
+]]
+
+ZomboLewdAnimationData["SEX_ACT_NAME"] = {
+	--[[
+		Determines the type of sex act this animation is. Here are some values you can set on this parameter:
+				ZomboLewdActType.Masturbation
+				ZomboLewdActType.Intercourse
+	
+		Refer to shared/ZomboLewd/ZomboLewdAnimationList for more Act types you can set. If the ActType is Intercourse, make sure
+		you have another 
+	]]
+	ActType = ZomboLewdActType.Intercourse,
+
+	--[[
+		ANIMATION_STRING_NAME should be the same value as your animation's xml PerformingAction string.
+
+		Your XML file should have these values:
+				<m_Name>PerformingAction</m_Name>
+				<m_Type>STRING</m_Type>
+				<m_StringValue>ANIMATION_STRING_NAME</m_StringValue>  <--- USE THIS FOR ANIMATION_STRING_NAME
+
+		-------------------------------------------------------------------------------------------------------
+
+		You can optionally erase the Male or Female line in Animations to prevent the framework from using this animation for that
+		specific gender.
+
+		Example:
+				Animations = {
+					Male = "Bob_Stroke_Cock", --- Only men can play this since Female is omitted
+				}
+
+		-------------------------------------------------------------------------------------------------------
+
+		Optional: Translation for masturbation acts
+			If the ActType is ZomboLewd.Masturbation, make sure to add your english and relevant language to the shared/Translate since the
+			ContextMenu needs it to display the correct text.
+
+			Proper format in shared/Translate to display properly:
+					ContextMenu_Masturbation_ANIMATION_STRING_NAME = "Text Here"
+	]]
+	Animations = {
+		Male = "ANIMATION_STRING_NAME",
+		Female = "ANIMATION_STRING_NAME",
+	},
+	
+	--[[
+		TimedDuration specifies how long you want this animation to play during the TimedAction sequences. TimedActions are the green
+		progress bar you see on top of your head whenever you do an action that requires "time" to complete. TimedDuration does not
+		necessarily equal to the actual animation length (but you can make it so if you like). If TimedDuration is longer than the
+		actual animation length itself, the animation will loop (useful if you want to make a looping animation without animating the entire thing)
+
+		If the ActType is not Masturbation (so pretty much 2+ actors), make sure all animations are of the same length when exporting, else
+		you risk them desyncing
+	]]
+	TimedDuration = 300,
+	
+	--[[
+		Boolean values. These only take true or false (yes, with all lowercase).
+	]]
+	IsConsensual = true, --- Used for external mods to determine consensual / non-consensual. The framework will play all animations, regardless of this setting.
+	IsZombieAllowed = true, --- Used to determine if zombies are able to use this animation
+}
+```
+
+## Modding: Adding Animations (Part 5 - Testing)
+That's pretty much it in terms of adding custom animations for ZomboLewd. To test, follow these instructions:
+
+1. If Project Zomboid was already launched while you were adding animations, you must close and reopen it.
+2. Recommend turning on Debug mode for Project Zomboid, which you can add -debug to the launch options prior to opening the game.
+![](https://i.imgur.com/hn7aYSY.png)
+3. hurdur
