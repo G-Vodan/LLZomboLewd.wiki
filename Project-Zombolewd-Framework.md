@@ -224,6 +224,8 @@ For those experienced in Lua, you can tap into the potential of ZomboLewd by all
 | :--- |
 | These APIs can change without notice as ZomboLewd receives updates. Please look at the relevant threads, Discord, and other related media to determine when and how these APIs were changed. |
 
+Here are some example scripts on how to play basic animations with the framework for your mod.
+
 **Playing a Masturbation / Single Animation on one actor**
 ```lua
 --- In a client script
