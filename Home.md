@@ -1,3 +1,6 @@
 ## Table of Contents
-* Mod Installation
+* Installation Instructions
 * Quick Start
+
+## Installation Instructions
+eee
