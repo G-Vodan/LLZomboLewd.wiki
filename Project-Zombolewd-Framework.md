@@ -193,4 +193,9 @@ That's pretty much it in terms of adding custom animations for ZomboLewd. To tes
 1. If Project Zomboid was already launched while you were adding animations, you must close and reopen it.
 2. Recommend turning on Debug mode for Project Zomboid, which you can add -debug to the launch options prior to opening the game.
 ![](https://i.imgur.com/hn7aYSY.png)
-3. hurdur
+3. Enable your custom animation mod (if it hasn't been enabled already).
+4. Enter a scenario or start/load an existing game.
+5. If it is a **Masturbation** animation, it should appear in your right-click context menu.
+6. If it is an **Intercourse** animation, it should play if you ask an NPC for sex.
+7. If you do not have an NPC mod installed, you can install [ModOptions](https://steamcommunity.com/workshop/filedetails/?id=2169435993), pause the game, navigate to Options, there will be a new tab called [Mods]. You can enable ZomboLewd's Debug Mode here.
+8. Once ZomboLewd's Debug Mode is enabled, you can spawn an NPC by right-clicking > spawn comfort survivor. Then right-clicking the NPC to ask for sex.
