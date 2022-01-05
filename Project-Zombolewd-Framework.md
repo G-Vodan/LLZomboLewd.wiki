@@ -4,6 +4,8 @@
 * [Modding: Adding Animations (Part 1)](https://github.com/G-Vodan/LLZomboLewd/wiki/Project-Zombolewd-Framework#modding-adding-animations-part-1)
 * [Modding: Adding Animations (Part 2 - DirectX format)](https://github.com/G-Vodan/LLZomboLewd/wiki/Project-Zombolewd-Framework#modding-adding-animations-directx-format)
 * [Modding: Adding Animations (Part 2 - FBX format)](https://github.com/G-Vodan/LLZomboLewd/wiki/Project-Zombolewd-Framework#modding-adding-animations-fbx-format)
+* [Modding: Adding Animations (Part 3 - XML Editing)](https://github.com/G-Vodan/LLZomboLewd/wiki/Project-Zombolewd-Framework#modding-adding-animations-part-3---xml-editing)
+* [Modding: Adding Animations (Part 4 - Animation Config)]()
 
 ## Quick Start
 ZomboLewd is an **animation framework** that is made to aid mods on animations, sounds, assets, models, and other things related to sexual-related acts in Project Zomboid. Its functionalities are intentionally limited to incentivize community involvement as we join together to create a lewder experience in Project Zomboid.
@@ -73,7 +75,7 @@ Next, navigate to **media/AnimSets/player/actions** in within the same mod. Clon
 
 > Line 3: <m_Name>YOUR_ANIMATION(SHOULD BE SAME AS lua/shared/ZomboLewd/AnimationConfigs/YOUR_ANIMATION.lua)</m_Name>
 
-Make up a name that will be used as the identifier in-game for this animation. The game will reference this name in order to fetch the animation.
+Make up a name that will be used as the identifier in-game for this animation. The game and ZomboLewd will reference this name in order to fetch the animation.
 
 Example:
 ```xml
@@ -89,3 +91,16 @@ Example:
 ```xml
 <m_AnimName>Bob_Animation_File</m_AnimName>
 ```
+
+> Line 12: <m_StringValue>YOUR_ANIMATION      (SHOULD BE SAME AS lua/shared/ZomboLewd/AnimationConfigs/YOUR_ANIMATION.lua)</m_StringValue>
+
+Use the same name as Line 3 here.
+
+Example:
+```xml
+<m_StringValue>MyAnimation</m_StringValue>
+```
+
+Save the file.
+
+## Modding: Adding Animations (Part 4 - Animation Configuration)
