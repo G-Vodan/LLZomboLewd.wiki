@@ -6,7 +6,9 @@
 * [Modding: Adding Animations (Part 2 - FBX format)](https://github.com/G-Vodan/LLZomboLewd/wiki/Project-Zombolewd-Framework#modding-adding-animations-fbx-format)
 * [Modding: Adding Animations (Part 3 - XML Editing)](https://github.com/G-Vodan/LLZomboLewd/wiki/Project-Zombolewd-Framework#modding-adding-animations-part-3---xml-editing)
 * [Modding: Adding Animations (Part 4 - Animation Config)](https://github.com/G-Vodan/LLZomboLewd/wiki/Project-Zombolewd-Framework#modding-adding-animations-part-4---animation-configuration)
-* [Modding: Adding Animations (Part 5 - Testing)]()
+* [Modding: Adding Animations (Part 5 - Testing)](https://github.com/G-Vodan/LLZomboLewd/wiki/Project-Zombolewd-Framework#modding-adding-animations-part-5---testing)
+* [Modding: Adding Animations (Part 6 - Troubleshoot)]()
+* [Modding: Animation Events (Part 1)]()
 
 ## Quick Start
 ZomboLewd is an **animation framework** that is made to aid mods on animations, sounds, assets, models, and other things related to sexual-related acts in Project Zomboid. Its functionalities are intentionally limited to incentivize community involvement as we join together to create a lewder experience in Project Zomboid.
@@ -199,3 +201,17 @@ That's pretty much it in terms of adding custom animations for ZomboLewd. To tes
 6. If it is an **Intercourse** animation, it should play if you ask an NPC for sex.
 7. If you do not have an NPC mod installed, you can install [ModOptions](https://steamcommunity.com/workshop/filedetails/?id=2169435993), pause the game, navigate to Options, there will be a new tab called [Mods]. You can enable ZomboLewd's Debug Mode here.
 8. Once ZomboLewd's Debug Mode is enabled, you can spawn an NPC by right-clicking > spawn comfort survivor. Then right-clicking the NPC to ask for sex.
+
+## Modding: Adding Animations (Part 6 - Troubleshooting)
+This is an optional section in case your animations are not playing in the game.
+
+1. Animations are not playing / Console is saying "AnimClip not found:"
+
+This means the game could not find your animation file in **media/anims_X/Bob**. If you have added an animation while Project Zomboid was still open, you must restart it. If your animation file ends in **.x**, you may have incorrectly named the animation set. Navigate to **media/anims_X/Bob/YOUR_ANIMATION.x**, and open it with the text editor. **CTRL+F** to open up the text finder, and type in **AnimationSet**. Make sure the AnimationSet matches with your XML's AnimName field.
+
+![](https://i.imgur.com/3hVYeY8.png) 
+
+Save it with the new name, and restart Project Zomboid.
+
+## Modding: Animation Events (Part 1)
+**Coming Soon**.
