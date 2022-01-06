@@ -13,7 +13,7 @@
 * [Modding: Programming APIs (Part 2 - Animation Callbacks)](https://github.com/G-Vodan/LLZomboLewd/wiki/Project-Zombolewd-Framework#modding-zombolewds-programming-apis---callbacks)
 
 ## Quick Start
-ZomboLewd is an **animation framework** that is made to aid mods on animations, sounds, assets, models, and other things related to sexual-related acts in Project Zomboid. Its functionalities are intentionally limited to incentivize community involvement as we join together to create a lewder experience in Project Zomboid.
+ZomboLewd is an **animation framework** that is made to aid mods on animations, sounds, assets, models, and other things related to sexual-related acts in Project Zomboid. Its gameplay functionalities are intentionally limited to incentivize community involvement as we join together to create a lewder experience in Project Zomboid.
 
 While in-game, you can masturbate by **Right-clicking** to show the context menu.
 
