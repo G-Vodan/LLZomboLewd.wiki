@@ -317,6 +317,10 @@ AnimationHandler.PlaySolo(nil, character, chosenAnimation, {
           --- What happens when the animation starts?
           print("Animation has started!")
      end,
+     Update = function()
+          --- What happens during the animation?
+          print("Animation currently playing")
+     end,
      Stop = function()
           --- What happens when the animation is cancelled?
           --- Usually happens when one of the actors in the animation cancels it by running, interacting, or shoving
