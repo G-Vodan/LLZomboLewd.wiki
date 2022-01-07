@@ -10,6 +10,8 @@
 ## Mod Install Instructions
 Go to [ZomboLewd's repository](https://github.com/G-Vodan/LLZomboLewd) and download **ZomboLewd**.
 
+![](https://i.imgur.com/IbKNszJ.png)
+
 | Optional: Download additional ZomboLewd mods |
 | :--- |
 | ZomboLewd by itself does very little. It needs to be accompanied by other mods using ZomboLewd as a dependency to play animations. We have included ZomboLewd Defeat, a mod that enables zombie interactions with players as a point to get started with ZomboLewd. |
