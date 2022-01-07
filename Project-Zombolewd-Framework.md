@@ -117,7 +117,7 @@ Navigate to **media/lua/shared/ZomboLewd/AnimationConfigs** in within the same m
 **Example:**
 > MyAnimation.lua
 
-Open up the Lua file and read the instructions contained within. We have included **Blowjob.lua** and **StrokeCock.lua** as references you can use to help edit your custom Lua animation config. It should look like this:
+Open up the Lua file and read the instructions contained within. We have included **Blowjob.lua** and **StrokeCock.lua** as references you can use to help edit your custom Lua animation config. Feel free to remove them afterwards. It should look like this:
 
 ```lua
 require "ZomboLewd/ZomboLewdAnimationList" --- Always include this at the top
@@ -331,7 +331,7 @@ AnimationHandler.PlaySolo(nil, character, chosenAnimation, {
           --- If the animation plays to full only.
           print("Animation has successfully finished!")
      end
-)}
+})
 ```
 
 These callbacks also work for other AnimationHandler.Play functions. In this example, we add it in as the last argument in PlayDuo.
@@ -364,7 +364,7 @@ AnimationHandler.PlayDuo(nil, character, target, chosenAnimation, disableCancel,
           --- If the animation plays to full only.
           print("Animation has successfully finished!")
      end
-)}
+})
 ```
 
 | Notice |
