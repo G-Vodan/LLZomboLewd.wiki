@@ -297,7 +297,7 @@ We can add additional callbacks by including a callback function table as the la
 
 ```lua
 --- Refer to ZomboLewdAnimationHandler.lua for more information regarding the Play function.
-ZomboLewd.AnimationHandler.Play(nil, {character}, chosenAnimation, nil, nil, {
+AnimationHandler.Play(nil, {character}, chosenAnimation, nil, nil, {
      WaitToStart = function()
           --- What happens while the animation is waiting to start?
           --- This happens when the actors are currently doing something else or is walking towards the animation destination
