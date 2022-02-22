@@ -216,17 +216,19 @@ local Animations = ZomboLewd.Animations --- All preloaded animations in memory
 local AnimationUtils = ZomboLewd.AnimationUtils --- Additional functions that optionally can be needed
 
 Events.OnCreatePlayer.Add(function(player)
-     local character = getSpecificPlayer(player) --- Get our newly spawned player
-     local isFemale = character:isFemale() --- Check if they are a female
-  
-     local masturbationList = Animations[ZomboLewdActType.Masturbation] --- Get the masturbation list (or a list of your choosing)
-     local animationList = AnimationUtils:getZLAnimations(masturbationList, isFemale) --- Filter out the animation list to only include female masturbation
-     
-     --- Choose a random masturbation animation in the given list!
-     local index = ZombRand(1, #animationList)
-     local chosenAnimation = animationList[index]
-     
-     AnimationHandler.PlaySolo(nil, character, chosenAnimation)
+	local character = getSpecificPlayer(player) --- Get our newly spawned player
+	local isFemale = character:isFemale() --- Check if they are a female
+
+	--- Navigate to ZomboLewdAnimationUtils.lua for more information about getAnimations. In a nutshell, we specify the amount of actors,
+	-- how much males, how much females, and get only animations with the Masturbation tag.
+	local animationList = ContextMenu.Client.AnimationUtils:getAnimations(1, isFemale and 0 or 1, isFemale and 1 or 0, {"Masturbation"})
+	 
+	--- Choose a random masturbation animation in the given list!
+	local index = ZombRand(1, #animationList + 1)
+	local chosenAnimation = animationList[index]
+
+	--- Play the animation. Navigate to ZomboLewdAnimationHandler.lua for more information about the Play function.
+	AnimationHandler.Client.AnimationHandler.Play(nil, {character}, chosenAnimation)
 end)
 ```
 
