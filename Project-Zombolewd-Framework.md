@@ -63,8 +63,8 @@ Next, navigate to **media/AnimSets/player/actions** in within the same mod. Clon
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <animNode>
-	<m_Name>YOUR_ANIMATION     (SHOULD BE SAME AS lua/shared/ZomboLewd/AnimationConfigs/YOUR_ANIMATION.lua)</m_Name>
-	<m_AnimName>	ANIMATION_FILE_NAME_ENDING_IN_X_OR_FBX (LOCATED IN anims_X/actorName/YOUR_ANIMATION.x)	</m_AnimName>
+	<m_Name>	NAME_OF_ANIMATION (SHOULD BE SAME IN ANIMATIONLIST)	</m_Name>
+	<m_AnimName>	ANIMATION_FILE_NAME_ENDING_IN_X_OR_FBX	</m_AnimName>
 	<m_deferredBoneAxis>Y</m_deferredBoneAxis>
 	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
 	<m_SpeedScale>1.05</m_SpeedScale>
@@ -72,7 +72,7 @@ Next, navigate to **media/AnimSets/player/actions** in within the same mod. Clon
 	<m_Conditions>
 		<m_Name>PerformingAction</m_Name>
 		<m_Type>STRING</m_Type>
-		<m_StringValue>YOUR_ANIMATION      (SHOULD BE SAME AS lua/shared/ZomboLewd/AnimationConfigs/YOUR_ANIMATION.lua)</m_StringValue>
+		<m_StringValue>		NAME_OF_ANIMATION (SHOULD BE SAME IN ANIMATIONLIST)	</m_StringValue>
 	</m_Conditions>
 	<m_SubStateBoneWeights>
 		<boneName>Dummy01</boneName>
@@ -81,16 +81,16 @@ Next, navigate to **media/AnimSets/player/actions** in within the same mod. Clon
 </animNode>
 ```
 
-> Line 3: <m_Name>YOUR_ANIMATION(SHOULD BE SAME AS lua/shared/ZomboLewd/AnimationConfigs/YOUR_ANIMATION.lua)</m_Name>
+> Line 3: <m_Name>	NAME_OF_ANIMATION (SHOULD BE SAME IN ANIMATIONLIST)	</m_Name>
 
 Make up a name that will be used as the identifier in-game for this animation. The game and ZomboLewd will reference this name in order to fetch the animation. Make sure to make it unique; if another animation mod uses the same name, it **may potentially overwrite your animation**.
 
 **Example:**
 ```xml
-<m_Name>MyAnimation</m_Name>
+<m_Name>QueuedResonance_MyAnimation_Name</m_Name>
 ```
 
-> Line 4: <m_AnimName>	ANIMATION_FILE_NAME_ENDING_IN_X_OR_FBX (LOCATED IN anims_X/actorName/YOUR_ANIMATION.x)	</m_AnimName>
+> Line 4: <m_AnimName>	ANIMATION_FILE_NAME_ENDING_IN_X_OR_FBX	</m_AnimName>
 
 This should be the same name as the animation you saved at the beginning of Part 3, located in **media/anims_X/Bob**. Do not include file extensions.
 
@@ -100,13 +100,13 @@ This should be the same name as the animation you saved at the beginning of Part
 <m_AnimName>Bob_Animation_File</m_AnimName>
 ```
 
-> Line 12: <m_StringValue>YOUR_ANIMATION      (SHOULD BE SAME AS lua/shared/ZomboLewd/AnimationConfigs/YOUR_ANIMATION.lua)</m_StringValue>
+> Line 12: <m_StringValue>		NAME_OF_ANIMATION (SHOULD BE SAME IN ANIMATIONLIST)	</m_StringValue>
 
 Use the same name as Line 3 here.
 
 **Example:**
 ```xml
-<m_StringValue>MyAnimation</m_StringValue>
+<m_StringValue>QueuedResonance_MyAnimation_Name</m_StringValue>
 ```
 
 Save the file.
@@ -115,83 +115,58 @@ Save the file.
 Navigate to **media/lua/shared/ZomboLewd/AnimationConfigs** in within the same mod. Clone the file named **__AnimationConfigTemplate.lua** and name it the same as Line 3 from your XML file in Part 3.
 
 **Example:**
-> MyAnimation.lua
+> QueuedResonance_MyAnimation_Name.lua
 
-Open up the Lua file and read the instructions contained within. We have included **Blowjob.lua** and **StrokeCock.lua** as references you can use to help edit your custom Lua animation config. Feel free to remove them afterwards. It should look like this:
+Open up the Lua file and read the instructions contained within. We have included a few Lua files as references you can use to help edit your custom Lua animation config. Feel free to remove them afterwards. It should look like this:
 
 ```lua
-require "ZomboLewd/ZomboLewdAnimationList" --- Always include this at the top
+require "ZomboLewd/ZomboLewdConfig" --- Always include this at the top to forceload ZomboLewd prior to this animation file
 
 --[[
-	SEX_ACT_NAME is a unique identifier for the framework to use when choosing this animation. It serves no
-	purpose other than to index it. Make sure this value is unique. if another animation sex mod uses the same SEX_ACT_NAME,
-	it may potentially overwrite your own animation. A good way to make it unique is to include your creator name and the sex act name.
-	It will also help organize and separate your own animations from the others.
-
-	Example:
-			ZomboLewdAnimationList["QueuedResonance_Doggy_Style"] = {
-]]
-
-ZomboLewdAnimationData["SEX_ACT_NAME"] = {
-	--[[
-		Determines the type of sex act this animation is. Here are some values you can set on this parameter:
-				ZomboLewdActType.Masturbation
-				ZomboLewdActType.Intercourse
+	prefix: this word will be combined with id to create a unique identifier. Recommend using your name here (ie. prefix = "QueuedResonance_")
+	id: the id of the animation used to fetch its name, will differ depending on the user's language.
+	tags: a list of tags, can be custom or established, such as "Masturbation", "Aggressive", etc. Used for mods to determine animations
+	actors: a list of actors in the animation. 
+		gender: the gender of the actor in this scene
+		stages: a list of animations to be played in order
 	
-		Refer to shared/ZomboLewd/ZomboLewdAnimationList for more Act types you can set. If the ActType is Intercourse, make sure
-		you have another 
-	]]
-	ActType = ZomboLewdActType.Intercourse,
-
-	--[[
-		ANIMATION_STRING_NAME should be the same value as your animation's xml PerformingAction string.
-
-		Your XML file should have these values:
+			perform: 
+				Your XML file should have these values:
 				<m_Name>PerformingAction</m_Name>
 				<m_Type>STRING</m_Type>
-				<m_StringValue>ANIMATION_STRING_NAME</m_StringValue>  <--- USE THIS FOR ANIMATION_STRING_NAME
+				<m_StringValue>ANIMATION_STRING_NAME</m_StringValue>  <--- USE THIS FOR PERFORM
+			
+			duration: specifies how long you want this animation to play during the TimedAction sequences. TimedActions are the green
+				progress bar you see on top of your head whenever you do an action that requires "time" to complete. Duration does not
+				necessarily equal to the actual animation length (but you can make it so if you like). If Duration is longer than the
+				actual animation length itself, the animation will loop (useful if you want to make a looping animation without animating the entire thing)
+]]
 
-		-------------------------------------------------------------------------------------------------------
-
-		You can optionally erase the Male or Female line in Animations to prevent the framework from using this animation for that
-		specific gender.
-
-		Example:
-				Animations = {
-					Male = "Bob_Stroke_Cock", --- Only men can play this since Female is omitted
+table.insert(ZomboLewdAnimationData, {
+	prefix = "Prefix_",
+	id = "Sex_Act_Name",
+	tags = {"Masturbation", "MyTag"},
+	actors = {
+		{
+			gender = "Female",
+			stages = {
+				{
+					perform = "ANIMATION_STRING_NAME",
+					duration = 300
 				}
-
-		-------------------------------------------------------------------------------------------------------
-
-		Optional: Translation for masturbation acts
-			If the ActType is ZomboLewd.Masturbation, make sure to add your english and relevant language to the shared/Translate since the
-			ContextMenu needs it to display the correct text.
-
-			Proper format in shared/Translate to display properly:
-					ContextMenu_Masturbation_ANIMATION_STRING_NAME = "Text Here"
-	]]
-	Animations = {
-		Male = "ANIMATION_STRING_NAME",
-		Female = "ANIMATION_STRING_NAME",
-	},
-	
-	--[[
-		TimedDuration specifies how long you want this animation to play during the TimedAction sequences. TimedActions are the green
-		progress bar you see on top of your head whenever you do an action that requires "time" to complete. TimedDuration does not
-		necessarily equal to the actual animation length (but you can make it so if you like). If TimedDuration is longer than the
-		actual animation length itself, the animation will loop (useful if you want to make a looping animation without animating the entire thing)
-
-		If the ActType is not Masturbation (so pretty much 2+ actors), make sure all animations are of the same length when exporting, else
-		you risk them desyncing
-	]]
-	TimedDuration = 300,
-	
-	--[[
-		Boolean values. These only take true or false (yes, with all lowercase).
-	]]
-	IsConsensual = true, --- Used for external mods to determine consensual / non-consensual. The framework will play all animations, regardless of this setting.
-	IsZombieAllowed = true, --- Used to determine if zombies are able to use this animation
-}
+			}
+		},
+		{
+			gender = "Male",
+			stages = {
+				{
+					perform = "ANIMATION_STRING_NAME",
+					duration = 300
+				}
+			}
+		}
+	}
+})
 ```
 
 ## Modding: Adding Animations (Part 5 - Testing)
