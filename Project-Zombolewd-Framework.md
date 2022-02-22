@@ -243,33 +243,45 @@ local Animations = ZomboLewd.Animations --- All preloaded animations in memory
 local AnimationUtils = ZomboLewd.AnimationUtils --- Additional functions that optionally can be needed
 
 Events.OnCreatePlayer.Add(function(player)
-     local character = getSpecificPlayer(player) --- Get our newly spawned player
-     local isFemale = character:isFemale() --- Check if they are a female
+	local character = getSpecificPlayer(player) --- Get our newly spawned player
+	local isFemale = character:isFemale() --- Check if they are a female
 
-     --- Let's get 1 random NPC / Player / Whatever in the game for the sex lottery LOL
-     local chosenTarget = nil
-     local targets = getCell():getObjectList()
+	--- Let's get 1 random NPC / Player / Whatever in the game for the sex lottery LOL
+	local chosenTarget = nil
+	local targets = getCell():getObjectList()
 
-     for i = targets:size(), 1, -1 do
-          local thisTarget = targets:get(i - 1)
-          --- Check if this is the relevant NPC / Player
-          if instanceof(thisTarget, "IsoPlayer") and thisTarget ~= character then
-               chosenTarget = target
-          end
-     end
+	for i = targets:size(), 1, -1 do
+		local thisTarget = targets:get(i - 1)
+		--- Check if this is the relevant NPC / Player
+		if instanceof(thisTarget, "IsoPlayer") and thisTarget ~= character then
+			chosenTarget = target
+		end
+	end
 
-     --- Get the intercourse list and filter out the animations according to our preferences
-     local isConsensual = true --- Only get consensual animations, omit to get both consensual and non-consensual
+	--- We can determine the sexuality by determining the gender of the target character fetched
+	local maleCount, femaleCount = 0, 0 do
+		if isMainHeroFemale and isTargetFemale then
+			--- Lesbian
+			maleCount = 0
+			femaleCount = 2
+		elseif isMainHeroFemale == false and isTargetFemale == false then
+			--- Gay
+			maleCount = 2
+			femaleCount = 0
+		else
+			--- Straight
+			maleCount = 1
+			femaleCount = 1
+		end
+	end
 
-     local intercourseList = Animations[ZomboLewdActType.Intercourse]
-     local animationList = AnimationUtils:getZLAnimations(intercourseList, isFemale, isConsensual)
+	--- Choose random animation as a test with the Sex tag. Navigate to ZomboLewdAnimationUtils for more information about how to get animations.
+	local animationList = contextMenu.Client.AnimationUtils:getAnimations(2, maleCount, femaleCount, {"Sex"})
+	local index = ZombRand(1, #animationList + 1)
+	local chosenAnimation = animationList[index]
 
-     --- Choose random animation as a test
-     local index = ZombRand(1, #animationList)
-     local chosenAnimation = animationList[index]
-
-     --- The framework will handle alignment and transitions
-     AnimationHandler.PlayDuo(nil, character, chosenTarget, chosenAnimation)
+	--- Play the animation. Navigate to ZomboLewdAnimationHandler.lua for more information about the Play function.
+	AnimationHandler.Play(nil, {character, chosenTarget}, chosenAnimation)
 end)
 ```
 
@@ -278,46 +290,14 @@ There are certain times you want your mod to be doing something before an animat
 
 Take this code for example:
 ```lua
-AnimationHandler.PlaySolo(nil, character, chosenAnimation)
+AnimationHandler.Play(nil, {character}, chosenAnimation)
 ```
 
 We can add additional callbacks by including a callback function table as the last argument.
 
 ```lua
-AnimationHandler.PlaySolo(nil, character, chosenAnimation, {
-     WaitToStart = function()
-          --- What happens while the animation is waiting to start?
-          --- This happens when the actors are currently doing something else or is walking towards the animation destination
-          print("Waiting for animation to start...")
-     end,
-     Start = function()
-          --- What happens when the animation starts?
-          print("Animation has started!")
-     end,
-     Update = function()
-          --- What happens during the animation?
-          print("Animation currently playing")
-     end,
-     Stop = function()
-          --- What happens when the animation is cancelled?
-          --- Usually happens when one of the actors in the animation cancels it by running, interacting, or shoving
-          print("This animation got cancelled!")
-     end,
-     Perform = function()
-          --- What happens once the animation successfully finishes?
-          --- If the animation plays to full only.
-          print("Animation has successfully finished!")
-     end
-})
-```
-
-These callbacks also work for other AnimationHandler.Play functions. In this example, we add it in as the last argument in PlayDuo.
-
-```lua
-local disableCancel = false --- Can the actors cancel out of the animation? Only a shove will be able to cancel this.
-local disableWalking = true --- Disable the walking to the other actor to play animation. Teleport them instead.
-
-AnimationHandler.PlayDuo(nil, character, target, chosenAnimation, disableCancel, disableWalking, {
+--- Refer to ZomboLewdAnimationHandler.lua for more information regarding the Play function.
+ZomboLewd.AnimationHandler.Play(nil, {character}, chosenAnimation, nil, nil, {
      WaitToStart = function()
           --- What happens while the animation is waiting to start?
           --- This happens when the actors are currently doing something else or is walking towards the animation destination
