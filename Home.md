@@ -4,7 +4,7 @@
 
 ## Table of Contents
 * [Mod Install Instructions](https://github.com/G-Vodan/LLZomboLewd/wiki#installation-instructions)
-* [Mod Update Instructions]
+* [Mod Update Instructions](https://github.com/G-Vodan/LLZomboLewd/wiki#mod-update-instructions)
 * [Optional Mods](https://github.com/G-Vodan/LLZomboLewd/wiki#optional-mods)
 * [Quick Start](https://github.com/G-Vodan/LLZomboLewd/wiki#quick-start)
 
